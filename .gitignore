@@ -1,0 +1,16 @@
+Iris-Flower-Classification/
+│
+├── data/
+│   └── iris.csv
+│
+├── models/
+├── outputs/
+├── plots/
+├── reports/
+│
+├── Iris_Flower_Classification.ipynb
+├── iris_flower_classification.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+└── LICENSE
