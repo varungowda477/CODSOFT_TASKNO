@@ -1,0 +1,242 @@
+Project Title
+
+Visual interface
+
+
+
+Sales Prediction Using Python
+
+Project Description
+
+Sales Prediction Using Python is a Machine Learning project that predicts future product sales based on advertising expenditures across different marketing platforms such as TV, Radio, and Newspaper. The model helps businesses estimate expected sales and optimize their advertising budget for maximum profit.
+
+Objective
+
+* Analyze advertising data.
+* Understand the relationship between advertising spending and sales.
+* Build a machine learning model to predict sales.
+* Evaluate the model’s performance using regression metrics.
+* Create an interactive web application for predictions.
+
+⸻
+
+Technologies Used
+
+* Python
+* Pandas
+* NumPy
+* Matplotlib
+* Scikit-learn
+* Streamlit
+* Joblib
+
+⸻
+
+Dataset
+
+Features
+
+* TV Advertising Budget
+* Radio Advertising Budget
+* Newspaper Advertising Budget
+
+Target
+
+* Sales
+
+Example:
+
+TV	Radio	Newspaper	Sales
+230.1	37.8	69.2	22.1
+44.5	39.3	45.1	10.4
+17.2	45.9	69.3	9.3
+
+⸻
+
+Project Workflow
+
+Step 1
+
+Import Libraries
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+import joblib
+
+⸻
+
+Step 2
+
+Load Dataset
+
+df = pd.read_csv("advertising.csv")
+print(df.head())
+
+⸻
+
+Step 3
+
+Check Dataset
+
+df.info()
+df.describe()
+df.isnull().sum()
+
+⸻
+
+Step 4
+
+Prepare Data
+
+X = df[['TV','Radio','Newspaper']]
+y = df['Sales']
+
+⸻
+
+Step 5
+
+Split Dataset
+
+X_train,X_test,y_train,y_test = train_test_split(
+    X,y,test_size=0.2,random_state=42)
+
+⸻
+
+Step 6
+
+Train Model
+
+model = LinearRegression()
+model.fit(X_train,y_train)
+
+⸻
+
+Step 7
+
+Prediction
+
+prediction = model.predict(X_test)
+
+⸻
+
+Step 8
+
+Evaluate Model
+
+print("MAE :",mean_absolute_error(y_test,prediction))
+print("RMSE :",np.sqrt(mean_squared_error(y_test,prediction)))
+print("R2 Score :",r2_score(y_test,prediction))
+
+⸻
+
+Step 9
+
+Save Model
+
+joblib.dump(model,"sales_prediction_model.pkl")
+
+⸻
+
+Streamlit App
+
+import streamlit as st
+import joblib
+import numpy as np
+model = joblib.load("sales_prediction_model.pkl")
+st.title("Sales Prediction")
+tv = st.number_input("TV Advertisement Budget")
+radio = st.number_input("Radio Advertisement Budget")
+newspaper = st.number_input("Newspaper Advertisement Budget")
+if st.button("Predict Sales"):
+    prediction = model.predict([[tv,radio,newspaper]])
+    st.success(f"Predicted Sales: {prediction[0]:.2f}")
+
+Run:
+
+streamlit run app.py
+
+⸻
+
+Project Folder Structure
+
+Sales-Prediction-Using-Python/
+│── advertising.csv
+│── sales_prediction.ipynb
+│── app.py
+│── sales_prediction_model.pkl
+│── requirements.txt
+│── README.md
+│── images/
+│     ├── homepage.png
+│     ├── prediction.png
+│     └── dataset.png
+
+⸻
+
+Requirements.txt
+
+numpy
+pandas
+matplotlib
+scikit-learn
+streamlit
+joblib
+
+⸻
+
+GitHub README
+
+Sales Prediction Using Python
+
+Overview
+
+This project predicts product sales based on advertising expenditures using Machine Learning.
+
+Features
+
+* Data Analysis
+* Data Visualization
+* Linear Regression Model
+* Sales Prediction
+* Streamlit Web App
+
+Technologies
+
+* Python
+* Pandas
+* NumPy
+* Scikit-learn
+* Matplotlib
+* Streamlit
+
+⸻
+
+Expected Output
+
+Example Input:
+
+TV = 150
+Radio = 25
+Newspaper = 40
+
+Example Output:
+
+Predicted Sales = 15.84
+
+(The exact value depends on the trained model.)
+
+⸻
+
+Skills Demonstrated
+
+* Data Preprocessing
+* Exploratory Data Analysis (EDA)
+* Regression Analysis
+* Model Training
+* Model Evaluation
+* Model Deployment with Streamlit
+
